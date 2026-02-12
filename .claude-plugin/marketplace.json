@@ -1,0 +1,13 @@
+{
+  "name": "upriver-plugin-marketplace",
+  "owner": {
+    "name": "Me"
+  },
+  "plugins": [
+    {
+      "name": "upriver-plugin",
+      "source": "./upriver-plugin",
+      "description": "Upriver plugin"
+    }
+  ]
+}

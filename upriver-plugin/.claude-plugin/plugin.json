@@ -1,0 +1,7 @@
+{
+  "name": "upriver-dev",
+  "version": "1.0.6",
+  "description": "Upriver data engineering context and MCP for Claude Code: adds Upriver MCP server and applies Upriver skills.",
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json"
+}

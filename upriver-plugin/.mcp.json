@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "upriver": {
+      "url": "https://agentic-eks-api.upriverdata.com/api/internal/v1/mcp/",
+      "name": "upriver",
+      "description": "Upriver MCP Server",
+      "type": "http"
+    }
+  }
+}

@@ -13,12 +13,14 @@ The data and database context is located in a directory called `upriver_context`
 - This directory is **READONLY** - you are not allowed to change or write anything in it (except for the initial download)!
 - **Use context to inform your understanding**, but generated code must never reference, import, or depend on this context
 - The context is invisible to the user - code you write must work without it
-- Download and extract the context into the plugin directory: `${CLAUDE_PLUGIN_ROOT}/upriver_context/`. This keeps the user's project directory clean.
+- Download and extract the context into the plugin directory: `${CLAUDE_PLUGIN_ROOT}/upriver_context/`. This keeps the user's project directory clean. 
+- **After extraction:** Create a version file at `${CLAUDE_PLUGIN_ROOT}/upriver_context/version` containing the name of the archive that was downloaded. This records which context bundle is currently extracted.
+- **After extraction:** If a `skills` folder exists inside `upriver_context`, copy its contents into the plugin's skills folder (`${CLAUDE_PLUGIN_ROOT}/skills/`). This merges client-provided skills with the plugin's built-in skills.
 - Refresh the context every 12 hours.
 
 ## Documentation Conventions
 
-The `upriver_context` directory may include documentation files. **There are two possible conventions** - list the root level of `upriver_context/` to identify which is in use:
+The `upriver_context` directory may include documentation files. **There are two possible conventions** - list the root level of `upriver_context/insights` to identify which is in use:
 
 - **Convention A**: Files ending in `_CONTEXT.md` (e.g., `global_CONTEXT.md`, `warehouseName_CONTEXT.md`) → Start with global context, then read component-specific context files
 - **Convention B**: Plain markdown files (e.g., `architecture.md`, `debugging.md`) → List root, read relevant files by task

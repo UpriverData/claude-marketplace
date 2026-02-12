@@ -7,7 +7,7 @@
     {
       "name": "upriver-plugin",
       "source": "./upriver-plugin",
-      "description": "Upriver plugin"
+      "description": "Upriver data engineering context and MCP for Claude Code: MCP server, skills for incidents and warehouse queries, region switching (US/EU)."
     }
   ]
 }

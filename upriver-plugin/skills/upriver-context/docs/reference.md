@@ -40,7 +40,7 @@ For each main directory (repository, data warehouse, orchestration system), ther
 
 ## Convention B: Static Context Files
 
-Plain markdown files at the root level of `upriver_context/` that provide curated information about the client's specific environment.
+Plain markdown files at the root level of `upriver_context/insights` that provide curated information about the client's specific environment.
 
 **What Static Context Files Contain:**
 - **System Architecture**: High-level architecture diagrams, technology stack, integration points
@@ -54,7 +54,7 @@ Plain markdown files at the root level of `upriver_context/` that provide curate
 
 ### How to Use Convention B
 
-- List the root level of `upriver_context/` to see available documentation files
+- List the root level of `upriver_context/insights` to see available documentation files
 - Look for files with descriptive names (e.g., `architecture.md`, `debugging.md`, `data-models.md`)
 - Read relevant files based on your current task
 - These are separate from the structured data assets in subdirectories

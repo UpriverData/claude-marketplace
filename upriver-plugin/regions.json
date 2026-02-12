@@ -1,0 +1,4 @@
+{
+  "us-east-1": "https://agentic-eks-api-server.upriverdata.com/api/internal/v1/mcp/",
+  "eu-west-1": "https://agentic-eks-api-server.eu.upriverdata.com/api/internal/v1/mcp/"
+}

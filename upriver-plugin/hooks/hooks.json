@@ -1,15 +1,15 @@
 {
-  "description": "Download Upriver S3 context on session start",
+  "description": "Upriver hooks",
   "hooks": {
     "SessionStart": [
       {
-        "matcher": "startup",
+        "matcher": "*",
         "hooks": [
           {
             "type": "command",
-            "command": "${CLAUDE_PLUGIN_ROOT}/scripts/download-upriver-context.sh",
+            "command": "[ -f \"${CLAUDE_PLUGIN_ROOT}/.upriver-region\" ] && \"${CLAUDE_PLUGIN_ROOT}/scripts/set-region.sh\" \"$(cat \"${CLAUDE_PLUGIN_ROOT}/.upriver-region\")\" || true",
             "async": true,
-            "timeout": 120
+            "timeout": 10
           }
         ]
       }

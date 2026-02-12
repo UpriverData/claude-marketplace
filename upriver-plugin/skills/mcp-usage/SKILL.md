@@ -1,11 +1,9 @@
 ---
 name: mcp-usage
-description: Use MCP tools without task_progress; Investigate incident, Warehouse Query, and Profile Diff MCP patterns. Use when fetching incidents, querying warehouse data, or comparing table profiles.
+description: Investigate incident, Warehouse Query, and Profile Diff MCP patterns. Use when fetching incidents, querying warehouse data, or comparing table profiles.
 ---
 
 # MCP Usage Rules
-
-- **Do NOT use `task_progress` parameter with MCP tools** - MCP tools do not support the `task_progress` parameter. Omit it from all MCP tool calls.
 
 ## Incident MCP
 

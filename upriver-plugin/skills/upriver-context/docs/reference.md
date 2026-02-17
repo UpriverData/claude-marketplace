@@ -1,66 +1,5 @@
 # Upriver Context — Reference
 
-## Convention A: Global Context Files (`*_CONTEXT.md`)
-
-Files follow the `*_CONTEXT.md` naming pattern.
-
-### Global Context File(s)
-
-Located at the root level (e.g., `global_CONTEXT.md`), these provide:
-- **System Overview**: High-level architecture and technology stack
-- **End-to-End Data Flow**: How data moves through the entire system
-- **Key Concepts**: Fundamental concepts and terminology
-- **Inter-Component Dependencies**: How different pieces connect together
-
-**When to Read Global Context:**
-- Starting work on a new project or system
-- Need to understand the big picture before diving into specifics
-- Looking for how different components relate to each other
-
-### Component-Specific Context Files
-
-For each main directory (repository, data warehouse, orchestration system), there's a dedicated context file:
-- **Repository contexts** (e.g., `repo1_CONTEXT.md`): Code structure, key files, workflows
-- **Data warehouse contexts** (e.g., `warehouseName_CONTEXT.md`): Table organization, data layers, schema patterns
-- **Orchestration contexts**: DAG structures, task dependencies, scheduling patterns
-
-**When to Read Component Context:**
-- Working within a specific codebase or system
-- Need detailed information about a particular component
-- Looking for specific files, tables, or configurations
-
-### How to Use Convention A
-
-1. **Start Global**: Read the global context to understand the system architecture
-2. **Then Drill Down**: Read the specific component context for detailed information
-3. **Reference as Needed**: Use these files as reference documentation throughout your work
-4. **Cross-Reference**: Component contexts often reference each other and point to related areas
-
----
-
-## Convention B: Static Context Files
-
-Plain markdown files at the root level of `upriver_context/insights` that provide curated information about the client's specific environment.
-
-**What Static Context Files Contain:**
-- **System Architecture**: High-level architecture diagrams, technology stack, integration points
-- **Data Understanding**: Key data models, important tables, data flow patterns, client-specific terminology
-- **Debugging Guides**: Common issues and solutions, troubleshooting steps, log locations
-
-**When to Use Static Context Files:**
-- At the start of a session - check if they exist to build foundational knowledge
-- When investigating issues - reference debugging guides for known problems
-- When explaining the system - use architecture docs for accurate descriptions
-
-### How to Use Convention B
-
-- List the root level of `upriver_context/insights` to see available documentation files
-- Look for files with descriptive names (e.g., `architecture.md`, `debugging.md`, `data-models.md`)
-- Read relevant files based on your current task
-- These are separate from the structured data assets in subdirectories
-
----
-
 ## Context Data and Assets Structure (Detail)
 
 ### 1. Database Type Data
@@ -118,7 +57,7 @@ grep "table_name" upriver_context/snowflake/lineage
 
 ## When to Use the Context
 
-1. **Documentation Files**: Start with global context for system overview; use component-specific context for detailed architecture and key files; reference when understanding how components interact.
+1. **Insight Files**: Consult the insights catalog to find relevant documentation for your task — architecture, debugging guides, table docs, etc.
 2. **Data Assets**: When you need information about specific tables, databases, or orchestration; when understanding data warehouse/database structure; when table/database/orchestration context will improve your answer.
 3. **Code Analysis**: When analyzing how code interacts with data structures (to inform your understanding, not to reference in generated code).
 

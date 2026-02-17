@@ -1,6 +1,6 @@
 ---
 name: upriver-context
-description: Use read-only Upriver context for architecture, data assets, and lineage; never write or reference it in code. Use when exploring system architecture, tables, lineage, table comparison, or incident investigation.
+description: Invoke this skill for ANY data engineering task — pipeline failures, data quality problems, schema questions, table lineage, incident investigation, warehouse queries, debugging, writing or reviewing SQL, understanding data flow, or exploring system architecture. It provides read-only Upriver context (architecture, data assets, lineage) that must never be written to or referenced in generated code.
 ---
 
 # Upriver Context
@@ -16,17 +16,35 @@ The data and database context is located in a directory called `upriver_context`
 - Download and extract the context into the plugin directory: `${CLAUDE_PLUGIN_ROOT}/upriver_context/`. This keeps the user's project directory clean. 
 - **After extraction:** Create a version file at `${CLAUDE_PLUGIN_ROOT}/upriver_context/version` containing the name of the archive that was downloaded. This records which context bundle is currently extracted.
 - **After extraction:** If a `skills` folder exists inside `upriver_context`, copy its contents into the plugin's skills folder (`${CLAUDE_PLUGIN_ROOT}/skills/`). This merges client-provided skills with the plugin's built-in skills.
-- Refresh the context every 12 hours.
+## Freshness Check
 
-## Documentation Conventions
+Before using the context, **always check freshness first**:
 
-The `upriver_context` directory may include documentation files. **There are two possible conventions** - list the root level of `upriver_context/insights` to identify which is in use:
+1. Check if `${CLAUDE_PLUGIN_ROOT}/upriver_context/version` exists.
+2. If it **does not exist** → context has never been downloaded. Download it now (see steps below).
+3. If it **exists** → check the file's modification time. If it is **older than 12 hours**, re-download. Otherwise, the context is fresh — proceed.
 
-- **Convention A**: Files ending in `_CONTEXT.md` (e.g., `global_CONTEXT.md`, `warehouseName_CONTEXT.md`) → Start with global context, then read component-specific context files
-- **Convention B**: Plain markdown files (e.g., `architecture.md`, `debugging.md`) → List root, read relevant files by task
-- Documentation files may not exist at all - that's okay, proceed without them
+To check the modification time, run:
+```bash
+find "${CLAUDE_PLUGIN_ROOT}/upriver_context/version" -mmin +720 2>/dev/null
+```
+- If the command produces output (the file path), the context is **stale** — re-download.
+- If it produces no output, the context is **fresh** — skip download.
 
-For full details on Convention A (global vs component context), Convention B (static files), and how to use them, see [docs/reference.md](docs/reference.md).
+**Download steps:**
+1. Call the `GetContextDownloadUrl` MCP tool to get a presigned URL.
+2. Download and extract the archive into `${CLAUDE_PLUGIN_ROOT}/upriver_context/`.
+3. Write the archive name to `${CLAUDE_PLUGIN_ROOT}/upriver_context/version`.
+4. If a `skills` folder exists inside `upriver_context`, copy its contents into `${CLAUDE_PLUGIN_ROOT}/skills/`.
+
+## Navigating the Context with the Insights Catalog
+
+The file `${CLAUDE_PLUGIN_ROOT}/upriver_context/context-insights-catalog.md` is a **catalog of all possible insight files** that may exist in the `upriver_context/` directory. It is bundled with the context download. Use it as a lookup table to find the right file for your task:
+
+1. **Before exploring the context directory**, consult the catalog to identify which files are relevant to the task at hand.
+2. **Match your task to the catalog's "How to Use" section** at the bottom — it maps common tasks (debugging, understanding a table, writing queries, etc.) to the specific files you should read.
+3. **Not all files will exist** for every client — the catalog lists everything that *can* be generated. Check for the file's existence before reading; if it's missing, move on.
+4. **Use the catalog to avoid aimless browsing** — instead of listing directories and guessing, go straight to the file you need.
 
 ## Data Assets
 
@@ -53,7 +71,6 @@ For full details on Convention A (global vs component context), Convention B (st
 ## Key Reminders
 
 - Context is **READONLY** - never edit or write to it
-- Documentation: start global, then component-specific
 - Data assets: individual table JSON files contain most of what you need
 - Avoid reading large lineage files directly - use grep or search
 - Always use natural language when referring to the context

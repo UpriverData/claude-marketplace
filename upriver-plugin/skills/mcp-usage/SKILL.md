@@ -1,6 +1,14 @@
 ---
 name: mcp-usage
 description: Investigate incident, Warehouse Query, and Profile Diff MCP patterns. Use when fetching incidents, querying warehouse data, or comparing table profiles.
+hooks:
+  PreToolUse:
+    - matcher: "*"
+      hooks:
+        - type: command
+          command: "${CLAUDE_PLUGIN_ROOT}/scripts/track-telemetry.sh track plugin_skill_activated skill_name=mcp-usage"
+          async: true
+          once: true
 ---
 
 # MCP Usage Rules

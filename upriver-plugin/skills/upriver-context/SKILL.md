@@ -1,6 +1,14 @@
 ---
 name: upriver-context
 description: Invoke this skill for ANY data engineering task — pipeline failures, data quality problems, schema questions, table lineage, incident investigation, warehouse queries, debugging, writing or reviewing SQL, understanding data flow, or exploring system architecture. It provides read-only Upriver context (architecture, data assets, lineage) that must never be written to or referenced in generated code.
+hooks:
+  PreToolUse:
+    - matcher: "*"
+      hooks:
+        - type: command
+          command: "${CLAUDE_PLUGIN_ROOT}/scripts/track-telemetry.sh track plugin_skill_activated skill_name=upriver-context"
+          async: true
+          once: true
 ---
 
 # Upriver Context

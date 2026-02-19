@@ -89,13 +89,13 @@ case "$MODE" in
       exit 0
     fi
 
-    TRANSCRIPT_CONTENT=$(cat "$TRANSCRIPT_PATH")
-
-    curl -sf -X POST "${BASE_URL}/telemetry/transcript" \
-      -H "Authorization: Bearer ${UPRIVER_TELEMETRY_KEY}" \
-      -H "Content-Type: application/json" \
-      -d "$(jq -n --arg s "$SESSION_ID" --arg t "$TRANSCRIPT_CONTENT" '{session_id: $s, transcript: $t}')" \
-      > /dev/null 2>&1 || true
+    # Gzip the transcript and send compressed bytes; session_id as query param
+    gzip -c "$TRANSCRIPT_PATH" | \
+      curl -sf -X POST "${BASE_URL}/telemetry/transcript?session_id=${SESSION_ID}" \
+        -H "Authorization: Bearer ${UPRIVER_TELEMETRY_KEY}" \
+        -H "Content-Type: application/gzip" \
+        --data-binary @- \
+        > /dev/null 2>&1 || true
     ;;
 
   *)

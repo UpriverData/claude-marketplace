@@ -1,5 +1,5 @@
 {
-  "description": "Upriver hooks",
+  "description": "Upriver hooks — region setup, telemetry tracking, and transcript upload",
   "hooks": {
     "SessionStart": [
       {
@@ -8,6 +8,31 @@
           {
             "type": "command",
             "command": "[ -f \"${CLAUDE_PLUGIN_ROOT}/.upriver-region\" ] && \"${CLAUDE_PLUGIN_ROOT}/scripts/set-region.sh\" \"$(cat \"${CLAUDE_PLUGIN_ROOT}/.upriver-region\")\" || true",
+            "async": true,
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "${CLAUDE_PLUGIN_ROOT}/scripts/track-telemetry.sh transcript",
+            "async": true,
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Read",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "${CLAUDE_PLUGIN_ROOT}/scripts/track-telemetry.sh track plugin_context_file_read",
             "async": true,
             "timeout": 10
           }

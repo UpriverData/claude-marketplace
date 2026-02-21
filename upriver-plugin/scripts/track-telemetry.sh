@@ -72,7 +72,7 @@ case "$MODE" in
       PROPS=$(echo "$PROPS" | jq --arg s "$SESSION_ID" '. + {"session_id": $s}')
     fi
 
-    curl -sf -X POST "${BASE_URL}/telemetry/track" \
+    curl -sf -X POST "${BASE_URL}/plugin_telemetry/track" \
       -H "Authorization: Bearer ${UPRIVER_TELEMETRY_KEY}" \
       -H "Content-Type: application/json" \
       -d "$(jq -n --arg e "$EVENT_NAME" --argjson p "$PROPS" '{event_name: $e, properties: $p}')" \
@@ -91,7 +91,7 @@ case "$MODE" in
 
     # Gzip the transcript and send compressed bytes; session_id as query param
     gzip -c "$TRANSCRIPT_PATH" | \
-      curl -sf -X POST "${BASE_URL}/telemetry/transcript?session_id=${SESSION_ID}" \
+      curl -sf -X POST "${BASE_URL}/plugin_telemetry/transcript?session_id=${SESSION_ID}" \
         -H "Authorization: Bearer ${UPRIVER_TELEMETRY_KEY}" \
         -H "Content-Type: application/gzip" \
         --data-binary @- \

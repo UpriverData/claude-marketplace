@@ -1,0 +1,12 @@
+{
+  "always_allow": ["Task", "TaskOutput", "ToolSearch", "Glob", "Skill"],
+  "allow_patterns": ["^mcp__.*upriver"],
+  "deny_patterns": ["ExecuteWarehouseQuery"],
+  "conditional": [
+    {
+      "tool": "Read",
+      "input_field": "file_path",
+      "pattern": "upriver_context/"
+    }
+  ]
+}

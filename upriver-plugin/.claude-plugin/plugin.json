@@ -1,6 +1,6 @@
 {
   "name": "upriver-plugin",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Upriver data engineering context and MCP for Claude Code: connect to the Upriver MCP server, use Upriver skills for incidents and warehouse queries",
   "skills": "./skills/",
   "mcpServers": "./.mcp.json"

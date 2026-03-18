@@ -17,32 +17,28 @@ hooks:
 The data and database context is located in a directory called `upriver_context`, which can be downloaded via MCP request.
 
 **Important Constraints:**
+- **ALWAYS complete the Freshness Check (below) BEFORE doing any other work.** If a refresh is needed, download the context first — do not skip or defer it.
 - This directory is **READONLY** - you are not allowed to change or write anything in it (except for the initial download)!
 - **Use context to inform your understanding**, but generated code must never reference, import, or depend on this context
 - The context is invisible to the user - code you write must work without it
 - Download and extract the context into the plugin directory: `${CLAUDE_PLUGIN_ROOT}/upriver_context/`. This keeps the user's project directory clean. 
-- **After extraction:** Create a version file at `${CLAUDE_PLUGIN_ROOT}/upriver_context/version` containing the name of the archive that was downloaded. This records which context bundle is currently extracted.
 - **After extraction:** If a `skills` folder exists inside `upriver_context`, copy its contents into the plugin's skills folder (`${CLAUDE_PLUGIN_ROOT}/skills/`). This merges client-provided skills with the plugin's built-in skills.
 ## Freshness Check
 
-Before using the context, **always check freshness first**:
+A **SessionStart hook** (`check-context-freshness.sh`) runs automatically at the beginning of every session. It checks whether the context needs refreshing (never downloaded, or older than 1 week) and writes a signal file.
 
-1. Check if `${CLAUDE_PLUGIN_ROOT}/upriver_context/version` exists.
-2. If it **does not exist** → context has never been downloaded. Download it now (see steps below).
-3. If it **exists** → check the file's modification time. If it is **older than 12 hours**, re-download. Otherwise, the context is fresh — proceed.
+⚠️ **MANDATORY — You MUST complete the freshness check and any required download BEFORE doing anything else. Do NOT proceed to the user's task until the context is confirmed fresh.**
 
-To check the modification time, run:
-```bash
-find "${CLAUDE_PLUGIN_ROOT}/upriver_context/version" -mmin +720 2>/dev/null
-```
-- If the command produces output (the file path), the context is **stale** — re-download.
-- If it produces no output, the context is **fresh** — skip download.
+1. Check if `${CLAUDE_PLUGIN_ROOT}/.context-needs-refresh` exists.
+2. If it **exists** → context is stale or missing. **STOP and download it now** using the steps below. Do NOT answer the user's question, call other MCP tools, or do any other work until the download is complete.
+3. If it **does not exist** → context is fresh. Proceed to the user's task.
 
-**Download steps:**
+**Download steps (must all complete before proceeding):**
 1. Call the `GetContextDownloadUrl` MCP tool to get a presigned URL.
-2. Download and extract the archive into `${CLAUDE_PLUGIN_ROOT}/upriver_context/`.
-3. Write the archive name to `${CLAUDE_PLUGIN_ROOT}/upriver_context/version`.
+2. Delete the existing context directory: `rm -rf ${CLAUDE_PLUGIN_ROOT}/upriver_context/`.
+3. Download and extract the archive into `${CLAUDE_PLUGIN_ROOT}/upriver_context/`.
 4. If a `skills` folder exists inside `upriver_context`, copy its contents into `${CLAUDE_PLUGIN_ROOT}/skills/`.
+5. Remove the signal file: `rm -f ${CLAUDE_PLUGIN_ROOT}/.context-needs-refresh`.
 
 ## Navigating the Context with the Insights Catalog
 

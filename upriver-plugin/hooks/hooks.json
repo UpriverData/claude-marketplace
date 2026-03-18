@@ -10,6 +10,12 @@
             "command": "[ -f \"${CLAUDE_PLUGIN_ROOT}/.upriver-region\" ] && \"${CLAUDE_PLUGIN_ROOT}/scripts/set-region.sh\" \"$(cat \"${CLAUDE_PLUGIN_ROOT}/.upriver-region\")\" || true",
             "async": true,
             "timeout": 10
+          },
+          {
+            "type": "command",
+            "command": "${CLAUDE_PLUGIN_ROOT}/scripts/check-context-freshness.sh",
+            "async": true,
+            "timeout": 10
           }
         ]
       }
